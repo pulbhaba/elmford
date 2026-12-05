@@ -24,6 +24,7 @@ add_library(fantasy_sim_simulation
     src/core/simulation/tick_scheduler.cpp
     src/core/time/world_calendar.cpp
     src/core/inventory/inventory.cpp
+    src/core/character/character_spec.cpp
     src/core/world/world.cpp
     src/core/world/pathfinding.cpp
     src/core/world/aveloria.cpp
@@ -77,6 +78,7 @@ if(FANTASY_SIM_BUILD_TESTS)
         tests/core/aveloria_tests.cpp
         tests/core/world_overview_tests.cpp
         tests/core/inventory_tests.cpp
+        tests/core/character_spec_tests.cpp
     )
     target_link_libraries(fantasy_sim_tests PRIVATE fantasy_sim::core Catch2::Catch2WithMain)
     if(MSVC)

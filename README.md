@@ -101,6 +101,12 @@ prints each error to standard error, and exits with code 2; for example,
 - `StableIdAllocator<Id>` allocates IDs from zero in call order. Each ID type
   has its own allocator; allocation throws `std::overflow_error` rather than
   returning the invalid sentinel when the value range is exhausted.
+- `Inventory` (`core/inventory/inventory.hpp`) maps `ResourceId` to a
+  non-negative `Quantity` (`uint64_t`) and iterates by ascending `ResourceId`.
+  `add`, `remove`, and the static `Inventory::transfer` return an
+  `InventoryResult` and change nothing unless it is `ok`; failures are
+  `invalid_resource`, `shortfall` (more requested than held), and `overflow`.
+  Zero holdings are not stored.
 - `World` (simulation target, `core/world/world.hpp`) owns regions; each
   region owns its settlements and locations. Lookup is by typed ID
   (`find_*` returns `nullptr` when unknown) and iteration is by ascending ID,

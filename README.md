@@ -113,8 +113,16 @@ prints each error to standard error, and exits with code 2; for example,
   maximum, 1.0; no floating point). `CharacterSpec::create` returns a
   `CharacterSpecResult` (`invalid_id`, `empty_name`, `rating_out_of_range`)
   and produces no spec unless `ok`. The spec holds no mutable simulation
-  state; location, needs, inventory, and activity belong to the planned
-  `CharacterState` (#40), which refers to the spec by `CharacterId`.
+  state; needs, inventory, and activity belong to `CharacterState`, which
+  refers to the spec by `CharacterId`.
+- `CharacterState` (`core/character/character_state.hpp`) is the mutable
+  per-character state: `CharacterId`, `OccupationId`, a personal `Inventory`,
+  need levels, and the current `Activity` (a `BehavioralState` of `idle`,
+  `working`, `eating`, or `resting`, plus its start time). `create` starts
+  idle with full needs; it and `set_occupation` / `begin_activity` return a
+  `CharacterStateResult` and change nothing unless `ok`. `set_need` clamps to
+  [0, 1000], and activity start times never move backward. It holds data only;
+  activity selection belongs to the settlement feature.
 - Needs (`core/character/needs.hpp`) are `NeedLevel` integers in [0, 1000]
   measuring satisfaction (1000 fully satisfied, 0 depleted; no floating
   point) for `Need::hunger` and `Need::rest`. `progress_need` is a pure,

@@ -152,6 +152,9 @@ measured run, and minimal save/load.
 - 2026-11-21: Implemented #32 on `feat/32-pathfinding` (stacked on #31):
   `find_path` Dijkstra with integer costs, lexicographically-lowest-ID
   tie-break, and explicit same-location, unreachable, and unknown results.
+- 2026-12-05: Implemented #38 on `feat/38-needs-model` (stacked on #37):
+  `NeedLevel` satisfaction scale [0, 1000], `progress_need`, and threshold
+  helpers (satisfied >= 600, urgent <= 300, critical <= 100; proposed values).
 - 2026-12-05: Implemented #37 on `feat/37-character-spec-attributes-skills`
   (stacked on #36): immutable `CharacterSpec` with `Rating` attributes and
   skills in [0, 1000]; the spec/state boundary is documented in

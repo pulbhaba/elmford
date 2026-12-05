@@ -107,6 +107,14 @@ prints each error to standard error, and exits with code 2; for example,
   `InventoryResult` and change nothing unless it is `ok`; failures are
   `invalid_resource`, `shortfall` (more requested than held), and `overflow`.
   Zero holdings are not stored.
+- `CharacterSpec` (`core/character/character_spec.hpp`) is the immutable
+  specification of a character: `CharacterId`, name, and fixed-scale integer
+  attributes and skills. Each is a `Rating` in [0, 1000] (1000 is the scale
+  maximum, 1.0; no floating point). `CharacterSpec::create` returns a
+  `CharacterSpecResult` (`invalid_id`, `empty_name`, `rating_out_of_range`)
+  and produces no spec unless `ok`. The spec holds no mutable simulation
+  state; location, needs, inventory, and activity belong to the planned
+  `CharacterState` (#40), which refers to the spec by `CharacterId`.
 - `World` (simulation target, `core/world/world.hpp`) owns regions; each
   region owns its settlements and locations. Lookup is by typed ID
   (`find_*` returns `nullptr` when unknown) and iteration is by ascending ID,

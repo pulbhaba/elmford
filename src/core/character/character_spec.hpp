@@ -57,8 +57,9 @@ enum class CharacterSpecResult {
 // construction, has no accessor that mutates it, and holds no simulation
 // state (no location, needs, inventory, activity, or time).
 //
-// Mutable `CharacterState` (planned, #40) holds what a character *is doing or
-// has*: location, needs, inventory, behavioral state and current activity. It
+// Mutable `CharacterState` (character_state.hpp) holds what a character *is
+// doing or has*: occupation, needs, inventory, behavioral state and current
+// activity. It
 // refers to its spec by CharacterId and never edits the spec. Skill
 // progression, if added later, is state layered over the spec's base values.
 //

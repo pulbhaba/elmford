@@ -135,6 +135,12 @@ prints each error to standard error, and exits with code 2; for example,
   compiled-in `CompiledOccupationRegistry` provides Farmer, Forager, and
   Laborer (proposed set), looks up by ID (`nullptr` when unknown), and
   iterates in ascending ID order.
+- `generate_characters` (`core/character/character_generator.hpp`) builds
+  `count` characters from a world seed. IDs are 0..count-1; each character
+  draws only from `derive_stream(seed, character_generation_system_id, id)`,
+  so output is repeatable and adding characters never changes earlier ones.
+  Attributes and skills are uniform over [0, 1000], occupation is uniform over
+  the registry (placeholder rules), and state starts idle with full needs.
 - `World` (simulation target, `core/world/world.hpp`) owns regions; each
   region owns its settlements and locations. Lookup is by typed ID
   (`find_*` returns `nullptr` when unknown) and iteration is by ascending ID,

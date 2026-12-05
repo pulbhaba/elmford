@@ -26,6 +26,7 @@ add_library(fantasy_sim_simulation
     src/core/inventory/inventory.cpp
     src/core/character/character_spec.cpp
     src/core/character/character_state.cpp
+    src/core/character/character_generator.cpp
     src/core/character/needs.cpp
     src/core/occupation/occupation.cpp
     src/core/world/world.cpp
@@ -83,6 +84,7 @@ if(FANTASY_SIM_BUILD_TESTS)
         tests/core/inventory_tests.cpp
         tests/core/character_spec_tests.cpp
         tests/core/character_state_tests.cpp
+        tests/core/character_generator_tests.cpp
         tests/core/needs_tests.cpp
         tests/core/occupation_tests.cpp
     )

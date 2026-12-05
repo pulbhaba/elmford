@@ -115,6 +115,12 @@ prints each error to standard error, and exits with code 2; for example,
   and produces no spec unless `ok`. The spec holds no mutable simulation
   state; location, needs, inventory, and activity belong to the planned
   `CharacterState` (#40), which refers to the spec by `CharacterId`.
+- Needs (`core/character/needs.hpp`) are `NeedLevel` integers in [0, 1000]
+  measuring satisfaction (1000 fully satisfied, 0 depleted; no floating
+  point) for `Need::hunger` and `Need::rest`. `progress_need` is a pure,
+  clamped function of level, rate (units lost per world-hour), and elapsed
+  world time. Threshold helpers are inclusive: `is_satisfied` at >= 600,
+  `is_urgent` at <= 300, `is_critical` at <= 100.
 - `World` (simulation target, `core/world/world.hpp`) owns regions; each
   region owns its settlements and locations. Lookup is by typed ID
   (`find_*` returns `nullptr` when unknown) and iteration is by ascending ID,

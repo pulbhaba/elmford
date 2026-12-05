@@ -121,6 +121,12 @@ prints each error to standard error, and exits with code 2; for example,
   clamped function of level, rate (units lost per world-hour), and elapsed
   world time. Threshold helpers are inclusive: `is_satisfied` at >= 600,
   `is_urgent` at <= 300, `is_critical` at <= 100.
+- Occupations (`core/occupation/occupation.hpp`) are immutable
+  `OccupationDefinition` values (stable `OccupationId`, name, relevant
+  `Skill`s) served through the `OccupationRegistry` interface. The
+  compiled-in `CompiledOccupationRegistry` provides Farmer, Forager, and
+  Laborer (proposed set), looks up by ID (`nullptr` when unknown), and
+  iterates in ascending ID order.
 - `World` (simulation target, `core/world/world.hpp`) owns regions; each
   region owns its settlements and locations. Lookup is by typed ID
   (`find_*` returns `nullptr` when unknown) and iteration is by ascending ID,

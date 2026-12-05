@@ -39,10 +39,16 @@ private:
 struct RegionIdTag final {};
 struct SettlementIdTag final {};
 struct LocationIdTag final {};
+struct CharacterIdTag final {};
+struct ResourceIdTag final {};
+struct OccupationIdTag final {};
 
 using RegionId = StableId<RegionIdTag>;
 using SettlementId = StableId<SettlementIdTag>;
 using LocationId = StableId<LocationIdTag>;
+using CharacterId = StableId<CharacterIdTag>;
+using ResourceId = StableId<ResourceIdTag>;
+using OccupationId = StableId<OccupationIdTag>;
 
 // Allocates monotonically increasing IDs in call order. The allocator starts
 // at zero by default and throws before it could issue the invalid sentinel.
